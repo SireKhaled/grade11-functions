@@ -37,7 +37,9 @@ export function resetProgress() {
 export function computeMastery(p: ProgressState): Record<TopicSlug, number> {  
   const topics: TopicSlug[] = [  
     "function-basics","transformations","quadratics","exponentials","rationals",  
-    "absolute-value","inverses","piecewise","operations",  
+    "absolute-value","inverses","piecewise","operations",
+    "trigonometry",
+    "sequences",
   ];  
   const out = {} as Record<TopicSlug, number>;  
   for (const t of topics) {  

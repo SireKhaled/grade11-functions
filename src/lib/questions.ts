@@ -388,6 +388,34 @@ export const QUESTIONS: Question[] = [
     hint: "Two restrictions: g's domain, and f's input cannot be 1.",  
     steps: ["$g(x)$ requires $x \\neq -2$.", "$(f\\circ g)(x) = \\frac{1}{g(x)-1} = \\frac{1}{\\frac{1}{x+2}-1}$.", "Denominator also zero when $\\frac{1}{x+2} = 1 \\Rightarrow x+2 = 1 \\Rightarrow x = -1$.", "Domain: $x \\neq -2$ and $x \\neq -1$."],  
   },  
+  {
+    id: "tr-e1", topic: "trigonometry", difficulty: "easy",
+    prompt: "Convert $\\pi$ radians to degrees.",
+    type: "numeric", answer: "180",
+    hint: "Think of half a circle.",
+    steps: ["$\\pi \\text{ rad} = 180^\\circ$."],
+  },
+  {
+    id: "tr-e2", topic: "trigonometry", difficulty: "easy",
+    prompt: "What is the period of $y = \\sin(x)$ in radians?",
+    type: "expression", answer: "2\\pi", acceptable: ["2pi", "6.28", "6.283"],
+    hint: "How long before the sine wave repeats?",
+    steps: ["The sine function repeats every $2\\pi$ radians."],
+  },
+  {
+    id: "sq-e1", topic: "sequences", difficulty: "easy",
+    prompt: "Find the 10th term of the arithmetic sequence: 2, 5, 8, 11...",
+    type: "numeric", answer: "29",
+    hint: "Find the common difference first.",
+    steps: ["$a_1 = 2$, $d = 3$.", "$a_{10} = 2 + (10-1)3 = 2 + 27 = 29$."],
+  },
+  {
+    id: "sq-e2", topic: "sequences", difficulty: "easy",
+    prompt: "Find the common ratio of the geometric sequence: 3, 6, 12, 24...",
+    type: "numeric", answer: "2",
+    hint: "Divide the second term by the first.",
+    steps: ["$r = 6 / 3 = 2$."],
+  }
 ];
 
 export function getQuestions(topic?: string, difficulty?: string) {  

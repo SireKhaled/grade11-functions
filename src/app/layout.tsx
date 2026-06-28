@@ -15,7 +15,8 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {  
   return (  
     <html lang="en" className={`${sans.variable} ${serif.variable} ${mono.variable}`}>  
-      <body className="min-h-screen bg-graph-paper">  
+      <body className="min-h-screen bg-graph-paper">
+  
         <Nav />  
         <main className="pt-16">{children}</main>  
       </body>  

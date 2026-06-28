@@ -413,9 +413,87 @@ export const LESSONS: Lesson[] = [
       { name: "Domain of f∘g", latex: "\\{x \\in \\text{dom}(g) : g(x) \\in \\text{dom}(f)\\}", note: "Restriction cascade" },  
     ],  
   },  
+  {
+    slug: "trigonometry",
+    title: "Trigonometric Functions",
+    tagline: "Radian measure, the unit circle, and periodic graphs.",
+    accent: "inverse",
+    icon: "∿",
+    desmos: {
+      bounds: { left: -6.5, right: 6.5, bottom: -3, top: 3 },
+      expressions: [
+        { latex: "y = \\sin(x)", color: "#3B82F6" },
+        { latex: "y = \\cos(x)", color: "#A855F7", hidden: true },
+        { latex: "y = \\tan(x)", color: "#22C55E", hidden: true },
+      ],
+    },
+    concepts: [
+      {
+        heading: "Radian Measure",
+        visual: "Instead of degrees, angles are measured by the arc length they sweep on the unit circle. A full circle is 2π.",
+        algebraic: "$\\pi \\text{ rad} = 180^\\circ$. $2\\pi \\text{ rad} = 360^\\circ$.",
+        formula: "2\\pi = 360^\\circ",
+      },
+      {
+        heading: "The Unit Circle",
+        visual: "A circle of radius 1. The x-coordinate of a point is $\\cos(\\theta)$, the y-coordinate is $\\sin(\\theta)$.",
+        algebraic: "$x^2 + y^2 = 1$. Coordinates: $(\\cos\\theta, \\sin\\theta)$.",
+        formula: "\\cos^2\\theta + \\sin^2\\theta = 1",
+      },
+      {
+        heading: "Periodic Functions",
+        visual: "Sine and cosine repeat their patterns endlessly. The basic cycle repeats every $2\\pi$.",
+        algebraic: "Period of $\\sin(x)$ and $\\cos(x)$ is $2\\pi$.",
+        formula: "f(x + 2\\pi) = f(x)",
+      },
+    ],
+    keyFormulas: [
+      { name: "Pythagorean Identity", latex: "\\sin^2\\theta + \\cos^2\\theta = 1", note: "Core unit circle identity" },
+      { name: "Conversion", latex: "\\pi \\text{ rad} = 180^\\circ", note: "Degrees to radians" },
+      { name: "Period", latex: "T = 2\\pi", note: "For basic sin/cos" },
+    ],
+  },
+  {
+    slug: "sequences",
+    title: "Sequences & Series",
+    tagline: "Arithmetic, geometric, and recursive patterns.",
+    accent: "operations",
+    icon: "∑",
+    desmos: {
+      bounds: { left: 0, right: 10, bottom: -5, top: 100 },
+      expressions: [
+        { latex: "a_n = 2n + 3", color: "#3B82F6" },
+        { latex: "S_n = \\sum_{i=1}^{n} (2i+3)", color: "#A855F7" },
+      ],
+    },
+    concepts: [
+      {
+        heading: "Arithmetic Sequences",
+        visual: "A pattern where each term increases by a constant difference (d). Like counting by 2s, but starting anywhere.",
+        algebraic: "$a_n = a_1 + (n-1)d$.",
+        formula: "a_n = a_1 + (n-1)d",
+      },
+      {
+        heading: "Geometric Sequences",
+        visual: "A pattern where each term is multiplied by a constant ratio (r). Like compound growth.",
+        algebraic: "$a_n = a_1 \\cdot r^{n-1}$.",
+        formula: "a_n = a_1 \\cdot r^{n-1}",
+      },
+      {
+        heading: "Series & Summation",
+        visual: "A series is the sum of the terms of a sequence. Drag the slider for n to watch the sum grow.",
+        algebraic: "Arithmetic series: $S_n = \\frac{n}{2}(a_1 + a_n)$. Geometric series: $S_n = \\frac{a_1(1-r^n)}{1-r}$.",
+        formula: "S_n = \\frac{n}{2}(2a_1 + (n-1)d)",
+      },
+    ],
+    keyFormulas: [
+      { name: "Arithmetic nth term", latex: "a_n = a_1 + (n-1)d", note: "d is common difference" },
+      { name: "Geometric nth term", latex: "a_n = a_1 r^{n-1}", note: "r is common ratio" },
+      { name: "Arithmetic Series", latex: "S_n = \\frac{n}{2}(a_1 + a_n)", note: "Sum of n terms" },
+    ],
+  }
 ];
 
 export function getLesson(slug: string) {  
   return LESSONS.find(l => l.slug === slug);  
 }
-

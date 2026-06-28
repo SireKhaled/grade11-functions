@@ -6,9 +6,10 @@ export type TopicSlug =
   | "rationals"  
   | "absolute-value"  
   | "inverses"  
-  | "piecewise"  
-  | "operations";
-
+  | "piecewise"
+  | "operations"
+  | "trigonometry"
+  | "sequences";
 export type Difficulty = "easy" | "medium" | "hard";
 
 export interface Concept {  
