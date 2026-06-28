@@ -1,0 +1,10 @@
+{
+  "/formulas/page": "app/formulas/page.js",
+  "/page": "app/page.js",
+  "/practice/page": "app/practice/page.js",
+  "/flashcards/page": "app/flashcards/page.js",
+  "/lessons/[slug]/page": "app/lessons/[slug]/page.js",
+  "/dashboard/page": "app/dashboard/page.js",
+  "/exam/page": "app/exam/page.js",
+  "/lessons/page": "app/lessons/page.js"
+}
