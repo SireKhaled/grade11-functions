@@ -93,10 +93,18 @@ export default function DesmosCalculator({ state, height = 480, className = "" }
   return (
     <div 
       ref={wrapperRef} 
-      className={`flex flex-col rounded-2xl overflow-hidden border border-white/10 shadow-xl shadow-black/40 relative ${className}`}
-      style={{ height: "100%", width: "100%" }}
+      className={`rounded-2xl border border-white/10 shadow-xl shadow-black/40 relative ${className}`}
+      style={{ 
+        height: `${height}px`, 
+        width: '100%',
+        resize: 'both', 
+        overflow: 'hidden', // Required for resize:both to work
+        minHeight: '350px', 
+        minWidth: '300px',
+        maxWidth: '100%'
+      }}
     >
-      <div className="bg-white/5 px-4 py-2 border-b border-white/5 flex items-center justify-between shrink-0">
+      <div className="bg-white/5 px-4 border-b border-white/5 flex items-center justify-between" style={{ height: '41px' }}>
         <div className="flex items-center gap-2">
           <span className="relative flex h-2 w-2">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-success opacity-75"></span>
@@ -104,11 +112,21 @@ export default function DesmosCalculator({ state, height = 480, className = "" }
           </span>
           <span className="font-sans text-xs text-slate-300 uppercase tracking-wider">Interactive Lab</span>
         </div>
+        <span className="font-mono text-[10px] text-slate-500">Drag corner to resize ↘</span>
       </div>
       
       <div
         ref={graphRef}
-        style={{ flex: 1, width: "100%" }}
+        style={{ height: 'calc(100% - 41px)', width: "100%" }}
+      />
+
+      {/* Large, obvious custom drag handle */}
+      <div 
+        className="absolute bottom-0 right-0 w-5 h-5 cursor-se-resize" 
+        style={{ 
+          background: 'linear-gradient(135deg, transparent 50%, #3B82F6 50%)',
+          borderBottomRightRadius: '1rem'
+        }}
       />
     </div>
   );
