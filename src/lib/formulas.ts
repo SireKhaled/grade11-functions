@@ -1,170 +1,155 @@
 import type { Formula } from "@/types";
 
-export const FORMULAS: Formula[] = [  
-  {  
-    id: "fn-notation", name: "Function Notation", category: "function-basics",  
-    latex: "f(x)",  
-    description: "The output of function f at input x.",  
-    variables: [{ symbol: "f", meaning: "Function name" }, { symbol: "x", meaning: "Input value" }],  
-  },  
-  {  
-    id: "domain", name: "Domain", category: "function-basics",  
-    latex: "\\text{dom}(f) = \\{x \\in \\mathbb{R} : f(x) \\text{ defined}\\}",  
-    description: "Set of all valid inputs to f.",  
-    variables: [{ symbol: "x", meaning: "Input value" }, { symbol: "f", meaning: "Function" }],  
-  },  
-  {  
-    id: "range", name: "Range", category: "function-basics",  
-    latex: "\\text{ran}(f) = \\{f(x) : x \\in \\text{dom}(f)\\}",  
-    description: "Set of all outputs f can produce.",  
-    variables: [{ symbol: "x", meaning: "Input value" }, { symbol: "f(x)", meaning: "Output value" }],  
-  },  
-  {  
-    id: "transform-general", name: "General Transformation", category: "transformations",  
-    latex: "y = a\\,f\\big(k(x-h)\\big) + v",  
-    description: "All four transformations applied to parent f.",  
-    variables: [  
-      { symbol: "a", meaning: "Vertical stretch / reflection in x-axis" },  
-      { symbol: "k", meaning: "Horizontal stretch / reflection in y-axis" },  
-      { symbol: "h", meaning: "Horizontal shift (right when positive)", unit: "units" },  
-      { symbol: "v", meaning: "Vertical shift (up when positive)", unit: "units" },  
-    ],  
-  },  
-  {  
-    id: "quad-standard", name: "Quadratic Standard Form", category: "quadratics",  
-    latex: "y = ax^2 + bx + c",  
-    description: "Polynomial form. y-intercept is c.",  
-    variables: [  
-      { symbol: "a", meaning: "Opens up if positive, down if negative; controls width" },  
-      { symbol: "b", meaning: "Linear coefficient" },  
-      { symbol: "c", meaning: "y-intercept" },  
-    ],  
-  },  
-  {  
-    id: "quad-vertex", name: "Quadratic Vertex Form", category: "quadratics",  
-    latex: "y = a(x-h)^2 + k",  
-    description: "Vertex at (h, k). Axis of symmetry x = h.",  
-    variables: [  
-      { symbol: "a", meaning: "Stretch / direction" },  
-      { symbol: "h", meaning: "x-coordinate of vertex", unit: "units" },  
-      { symbol: "k", meaning: "y-coordinate of vertex", unit: "units" },  
-    ],  
-  },  
-  {  
-    id: "quad-factored", name: "Quadratic Factored Form", category: "quadratics",  
-    latex: "y = a(x-r_1)(x-r_2)",  
-    description: "Roots visible at x = r₁ and x = r₂.",  
-    variables: [  
-      { symbol: "a", meaning: "Stretch / direction" },  
-      { symbol: "r_1", meaning: "First x-intercept" },  
-      { symbol: "r_2", meaning: "Second x-intercept" },  
-    ],  
-  },  
-  {  
-    id: "quad-formula", name: "Quadratic Formula", category: "quadratics",  
-    latex: "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}",  
-    description: "Solves ax² + bx + c = 0.",  
-    variables: [  
-      { symbol: "a,b,c", meaning: "Coefficients of ax²+bx+c" },  
-      { symbol: "x", meaning: "Roots of the equation" },  
-    ],  
-  },  
-  {  
-    id: "discriminant", name: "Discriminant", category: "quadratics",  
-    latex: "\\Delta = b^2 - 4ac",  
-    description: "Δ>0 two real roots, Δ=0 one repeated root, Δ<0 no real roots.",  
-    variables: [{ symbol: "a,b,c", meaning: "Coefficients of ax²+bx+c" }],  
-  },  
-  {  
-    id: "exp-growth", name: "Exponential Growth", category: "exponentials",  
-    latex: "y = ab^x,\\; b>1",  
-    description: "Multiplies by b each unit increase in x.",  
-    variables: [  
-      { symbol: "a", meaning: "Initial value (y-intercept)" },  
-      { symbol: "b", meaning: "Growth factor per unit" },  
-      { symbol: "x", meaning: "Number of periods" },  
-    ],  
-  },  
-  {  
-    id: "compound-interest", name: "Compound Interest", category: "exponentials",  
-    latex: "A = P\\left(1+\\frac{r}{n}\\right)^{nt}",  
-    description: "Amount after t years with rate r compounded n times per year.",  
-    variables: [  
-      { symbol: "A", meaning: "Final amount", unit: "currency" },  
-      { symbol: "P", meaning: "Principal (initial)", unit: "currency" },  
-      { symbol: "r", meaning: "Annual interest rate", unit: "decimal" },  
-      { symbol: "n", meaning: "Compounding periods per year" },  
-      { symbol: "t", meaning: "Time", unit: "years" },  
-    ],  
-  },  
-  {  
-    id: "continuous-growth", name: "Continuous Growth", category: "exponentials",  
-    latex: "A = Pe^{rt}",  
-    description: "Limit of compound interest as n → ∞.",  
-    variables: [  
-      { symbol: "P", meaning: "Principal", unit: "currency" },  
-      { symbol: "e", meaning: "Euler's number ≈ 2.71828" },  
-      { symbol: "r", meaning: "Continuous rate", unit: "per year" },  
-      { symbol: "t", meaning: "Time", unit: "years" },  
-    ],  
-  },  
-  {  
-    id: "half-life", name: "Half-Life", category: "exponentials",  
-    latex: "N(t) = N_0\\left(\\frac{1}{2}\\right)^{t/h}",  
-    description: "Decay model with half-life h.",  
-    variables: [  
-      { symbol: "N_0", meaning: "Initial quantity" },  
-      { symbol: "t", meaning: "Elapsed time" },  
-      { symbol: "h", meaning: "Half-life" },  
-    ],  
-  },  
-  {  
-    id: "rational-shifted", name: "Shifted Rational", category: "rationals",  
-    latex: "y = \\frac{a}{x-h} + k",  
-    description: "VA: x = h, HA: y = k.",  
-    variables: [  
-      { symbol: "a", meaning: "Stretch / direction" },  
-      { symbol: "h", meaning: "Vertical asymptote location" },  
-      { symbol: "k", meaning: "Horizontal asymptote location" },  
-    ],  
-  },  
-  {  
-    id: "abs-vertex", name: "Absolute Value Vertex Form", category: "absolute-value",  
-    latex: "y = a|x-h| + k",  
-    description: "Vertex at (h, k). Opens up if a > 0.",  
-    variables: [  
-      { symbol: "a", meaning: "Stretch / opening direction" },  
-      { symbol: "h", meaning: "x-coordinate of vertex" },  
-      { symbol: "k", meaning: "y-coordinate of vertex" },  
-    ],  
-  },  
-  {  
-    id: "abs-split", name: "Absolute Value Split", category: "absolute-value",  
-    latex: "|A| = d \\implies A = \\pm d",  
-    description: "Solving absolute value equations (requires d ≥ 0).",  
-    variables: [{ symbol: "A", meaning: "Algebraic expression" }, { symbol: "d", meaning: "Non-negative constant" }],  
-  },  
-  {  
-    id: "inv-identity", name: "Inverse Identity", category: "inverses",  
-    latex: "f^{-1}\\!\\big(f(x)\\big) = x",  
-    description: "Inverse undoes the original function.",  
-    variables: [{ symbol: "f^{-1}", meaning: "Inverse function of f" }],  
-  },  
-  {  
-    id: "comp", name: "Function Composition", category: "operations",  
-    latex: "(f \\circ g)(x) = f\\big(g(x)\\big)",  
-    description: "Apply g first, then f.",  
-    variables: [  
-      { symbol: "f \\circ g", meaning: "f composed with g" },  
-      { symbol: "g(x)", meaning: "Inner function (applied first)" },  
-      { symbol: "f", meaning: "Outer function (applied second)" },  
-    ],  
-  },  
-  {  
-    id: "comp-domain", name: "Composition Domain", category: "operations",  
-    latex: "\\text{dom}(f\\circ g) = \\{x \\in \\text{dom}(g) : g(x) \\in \\text{dom}(f)\\}",  
-    description: "x must be valid for g, and g(x) must be valid for f.",  
-    variables: [],  
-  },  
-];
+export const FORMULAS: Formula[] = [
+  // Chapter 1
+  {
+    id: "quad-vertex", name: "Quadratic Vertex Form", category: "quadratics",
+    latex: "y = a(x-h)^2 + k",
+    description: "Used to easily find the vertex and axis of symmetry.",
+    variables: [
+      { symbol: "a", meaning: "Stretch/compression. Opens up if positive, down if negative." },
+      { symbol: "h", meaning: "x-coordinate of the vertex", unit: "units" },
+      { symbol: "k", meaning: "y-coordinate of the vertex", unit: "units" },
+    ],
+  },
+  {
+    id: "quad-formula", name: "Quadratic Formula", category: "quadratics",
+    latex: "x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}",
+    description: "Solves any quadratic equation $ax^2 + bx + c = 0$ for exact roots.",
+    variables: [
+      { symbol: "a,b,c", meaning: "Coefficients from standard form $ax^2+bx+c$" },
+      { symbol: "x", meaning: "The roots (x-intercepts)" },
+    ],
+  },
+  {
+    id: "discriminant", name: "Discriminant", category: "quadratics",
+    latex: "\\Delta = b^2 - 4ac",
+    description: "Determines the number of real roots without solving the equation.",
+    variables: [{ symbol: "a,b,c", meaning: "Coefficients from standard form" }],
+  },
+  {
+    id: "radical-mult", name: "Multiplying Radicals", category: "absolute-value",
+    latex: "(a\\sqrt{b})(c\\sqrt{d}) = ac\\sqrt{bd}",
+    description: "Multiply coefficients together and radicands together.",
+    variables: [{ symbol: "a,c", meaning: "Coefficients" }, { symbol: "b,d", meaning: "Radicands (inside the root)" }],
+  },
 
+  // Chapter 2
+  {
+    id: "transform-general", name: "General Transformation", category: "transformations",
+    latex: "y = a\\,f\\big(k(x-d)\\big) + c",
+    description: "Applies vertical/horizontal stretches, reflections, and translations to a parent function.",
+    variables: [
+      { symbol: "a", meaning: "Vertical stretch/compression. Negative = reflect over x-axis." },
+      { symbol: "k", meaning: "Horizontal stretch/compression (factor of 1/|k|). Negative = reflect over y-axis." },
+      { symbol: "d", meaning: "Horizontal shift (right if positive)", unit: "units" },
+      { symbol: "c", meaning: "Vertical shift (up if positive)", unit: "units" },
+    ],
+  },
+  {
+    id: "rational-div", name: "Dividing Rationals", category: "rationals",
+    latex: "\\frac{A}{B} \\div \\frac{C}{D} = \\frac{A \\cdot D}{B \\cdot C}",
+    description: "Keep the first fraction, change to multiplication, flip the second fraction.",
+    variables: [
+      { symbol: "A,C", meaning: "Numerators" },
+      { symbol: "B,D", meaning: "Denominators (cannot be zero)" },
+    ],
+  },
+
+  // Chapter 3
+  {
+    id: "compound-interest", name: "Compound Interest", category: "exponentials",
+    latex: "A = P\\left(1+\\frac{r}{n}\\right)^{nt}",
+    description: "Calculates interest earned on both the principal and accumulated interest.",
+    variables: [
+      { symbol: "A", meaning: "Final amount", unit: "currency" },
+      { symbol: "P", meaning: "Principal (initial deposit)", unit: "currency" },
+      { symbol: "r", meaning: "Annual interest rate", unit: "decimal" },
+      { symbol: "n", meaning: "Compounding periods per year" },
+      { symbol: "t", meaning: "Time", unit: "years" },
+    ],
+  },
+  {
+    id: "half-life", name: "Half-Life Formula", category: "exponentials",
+    latex: "A = a\\left(\\frac{1}{2}\\right)^{\\frac{t}{h}}",
+    description: "Models radioactive decay where mass halves every $h$ units of time.",
+    variables: [
+      { symbol: "a", meaning: "Initial mass" },
+      { symbol: "t", meaning: "Total elapsed time" },
+      { symbol: "h", meaning: "Half-life duration" },
+    ],
+  },
+
+  // Chapter 4 & 5
+  {
+    id: "sine-law", name: "Sine Law", category: "trigonometry",
+    latex: "\\frac{a}{\\sin A} = \\frac{b}{\\sin B} = \\frac{c}{\\sin C}",
+    description: "Used on non-right triangles. Requires an angle and its opposite side.",
+    variables: [
+      { symbol: "a,b,c", meaning: "Side lengths" },
+      { symbol: "A,B,C", meaning: "Angles opposite to sides a,b,c respectively", unit: "degrees" },
+    ],
+  },
+  {
+    id: "cosine-law", name: "Cosine Law", category: "trigonometry",
+    latex: "c^2 = a^2 + b^2 - 2ab\\cos C",
+    description: "Used on non-right triangles. Requires two sides and the contained angle, or 3 sides.",
+    variables: [
+      { symbol: "a,b,c", meaning: "Side lengths" },
+      { symbol: "C", meaning: "Angle contained between sides a and b", unit: "degrees" },
+    ],
+  },
+  {
+    id: "sinusoidal", name: "Sinusoidal Function", category: "trigonometry",
+    latex: "y = a \\sin(k(x-d)) + c",
+    description: "Models periodic behavior like tides or Ferris wheels.",
+    variables: [
+      { symbol: "a", meaning: "Amplitude (half distance between max & min)" },
+      { symbol: "k", meaning: "Affects period. Period = 360/|k|", unit: "degrees" },
+      { symbol: "d", meaning: "Phase shift (horizontal shift)" },
+      { symbol: "c", meaning: "Vertical shift (middle axis)" },
+    ],
+  },
+
+  // Chapter 6
+  {
+    id: "arith-term", name: "Arithmetic nth Term", category: "sequences",
+    latex: "t_n = a + (n-1)d",
+    description: "Finds any term in an arithmetic sequence.",
+    variables: [
+      { symbol: "a", meaning: "First term" },
+      { symbol: "n", meaning: "Term number" },
+      { symbol: "d", meaning: "Common difference" },
+    ],
+  },
+  {
+    id: "geom-term", name: "Geometric nth Term", category: "sequences",
+    latex: "t_n = a \\cdot r^{n-1}",
+    description: "Finds any term in a geometric sequence.",
+    variables: [
+      { symbol: "a", meaning: "First term" },
+      { symbol: "r", meaning: "Common ratio" },
+      { symbol: "n", meaning: "Term number" },
+    ],
+  },
+  {
+    id: "arith-series", name: "Arithmetic Series Sum", category: "sequences",
+    latex: "S_n = \\frac{n}{2}(2a + (n-1)d)",
+    description: "Sums the first $n$ terms of an arithmetic sequence.",
+    variables: [
+      { symbol: "n", meaning: "Number of terms" },
+      { symbol: "a", meaning: "First term" },
+      { symbol: "d", meaning: "Common difference" },
+    ],
+  },
+  {
+    id: "geom-series", name: "Geometric Series Sum", category: "sequences",
+    latex: "S_n = \\frac{a(r^n - 1)}{r - 1}",
+    description: "Sums the first $n$ terms of a geometric sequence.",
+    variables: [
+      { symbol: "a", meaning: "First term" },
+      { symbol: "r", meaning: "Common ratio" },
+      { symbol: "n", meaning: "Number of terms" },
+    ],
+  },
+];
